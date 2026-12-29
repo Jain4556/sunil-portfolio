@@ -17,16 +17,16 @@ export default function Resume() {
         </a>
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <a href="/suniljain.pdf" aria-label="Open full-size résumé PDF" className="rounded-2xl border border-zinc-200 bg-white/5 p-1 sm:p-4 dark:border-white/10 backdrop-blur-md shadow-xl">
+      <div className="mt-8 mx-auto max-w-[934px]">
+        <a href="/suniljain.pdf" aria-label="Open full-size résumé PDF" className="block rounded-2xl border border-zinc-200 bg-white/5 p-1 sm:p-4 dark:border-white/10 backdrop-blur-md shadow-xl">
           <Image
-            src="/suniljain.png"
+            src="/suniljain.svg"
             alt="Sunil Jain’s résumé"
-            width={900}
-            height={1165}
-            sizes="(max-width: 960px) 100vw, 900px"
+            width={612}
+            height={792}
+            unoptimized
             priority
-            className="h-auto w-full max-w-[900px] rounded-lg bg-white"
+            className="block h-auto w-full rounded-lg bg-white"
           />
         </a>
       </div>

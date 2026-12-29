@@ -34,7 +34,6 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "Home" },
-    { href: "/#experience", label: "Experience" },
     { href: "/projects", label: "Projects" },
     { href: "/blogs", label: "Blogs" },
     { href: "/resume", label: "Resume" },
@@ -47,14 +46,14 @@ export default function Navbar() {
 
 return (
   <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-    <nav className="relative mx-auto flex w-full max-w-3xl items-center justify-between rounded-3xl border border-zinc-200/80 bg-white/80 px-4 py-2 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/85">
+    <nav className="relative mx-auto flex w-full max-w-3xl items-center justify-between rounded-3xl border border-zinc-200/80 bg-white/80 px-4 py-2 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/85">
 
       {/* Logo */}
       <Link
         href="/"
         onClick={closeMobileMenu}
         aria-label="Go to home"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white text-sm font-bold text-zinc-900 transition-all duration-300 hover:scale-105 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-zinc-300 bg-white text-sm font-bold text-zinc-900 transition duration-300 motion-safe:hover:scale-105 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
       >
         <span className="font-serif">SJ</span>
       </Link>
@@ -65,7 +64,8 @@ return (
           <Link
             key={link.href}
             href={link.href}
-            className={`text-sm font-medium transition-colors duration-300 ${
+            aria-current={isActive(link.href) ? "page" : undefined}
+            className={`py-3 text-sm font-medium transition-colors duration-150 ${
               isActive(link.href)
                 ? "font-semibold underline underline-offset-8"
                 : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
@@ -83,7 +83,7 @@ return (
           onClick={() =>
             setTheme(resolvedTheme === "dark" ? "light" : "dark")
           }
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 dark:border-white/10 transition-colors hover:bg-zinc-100 dark:bg-white/5 dark:hover:bg-white/10"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 dark:border-white/10 transition-colors hover:bg-zinc-100 dark:bg-white/5 dark:hover:bg-white/10"
           aria-label="Toggle color theme"
         >
           <Sun size={16} className="hidden dark:block" />
@@ -94,7 +94,7 @@ return (
         <div className="relative md:hidden">
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-300 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition duration-300 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:bg-white/10"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -103,14 +103,15 @@ return (
           </button>
 
           {mobileMenuOpen && (
-            <div className="absolute right-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto w-44 rounded-2xl border border-zinc-200 bg-white p-2 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/95">
+            <div className="menu-panel absolute right-0 top-full mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto w-44 rounded-2xl border border-zinc-200 bg-white p-2 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/95">
               <div className="flex flex-col gap-1">
                 {links.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
                     onClick={closeMobileMenu}
-                    className={`rounded-xl px-3 py-2 text-sm transition-colors ${
+                    className={`rounded-xl px-3 py-3 text-sm transition-colors ${
                       isActive(link.href)
                         ? "bg-zinc-100 text-zinc-950 dark:bg-white/10 dark:text-white"
                         : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/10"

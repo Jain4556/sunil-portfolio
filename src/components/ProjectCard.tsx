@@ -1,12 +1,8 @@
-"use client";
-
 import Link from "next/link";
 import type { projects } from "@/data/projects";
 
-import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 
-const MotionLink = motion.create(Link);
 
 function getProjectHref(project: (typeof projects)[number]) {
   return project.link || `/projects/${project.slug}`;
@@ -26,14 +22,6 @@ export default function ProjectCard({
   const isExternal =
     typeof href === "string" && /^https?:\/\//.test(href);
 
-  const hoverMotion = { y: -3 };
-
-  const hoverTransition = {
-    type: "spring" as const,
-    stiffness: 320,
-    damping: 28,
-  };
-
   const accentLabel = project.slug
     .split("-")
     .slice(0, 2)
@@ -47,7 +35,7 @@ export default function ProjectCard({
     "bg-white",
     compact ? "p-4 sm:p-6" : "p-6",
     "shadow-[0_20px_50px_rgba(0,0,0,0.12)]",
-    "transition-colors duration-300",
+    "transition duration-200 motion-safe:hover:-translate-y-1",
     "hover:border-zinc-300",
     "hover:bg-zinc-50",
     "focus-visible:outline-2 focus-visible:outline-offset-4",
@@ -65,7 +53,7 @@ export default function ProjectCard({
           {/* Project Initials */}
           <div
             className="
-              flex h-10 w-10 shrink-0 items-center justify-center
+              flex h-11 w-11 shrink-0 items-center justify-center
               rounded-xl
               border border-zinc-300
               bg-zinc-100
@@ -73,7 +61,7 @@ export default function ProjectCard({
               tracking-[0.2em]
               text-zinc-800
               transition-transform duration-200
-              group-hover:scale-105
+              motion-safe:group-hover:scale-105
               dark:border-white/10
               dark:bg-white/5
               dark:text-zinc-300
@@ -149,25 +137,21 @@ export default function ProjectCard({
   return (
     <>
       {isExternal ? (
-        <motion.a
+        <a
           href={href}
           target="_blank"
           rel="noreferrer"
-          whileHover={hoverMotion}
-          transition={hoverTransition}
           className={cardClassName}
         >
           {cardBody}
-        </motion.a>
+        </a>
       ) : (
-        <MotionLink
+        <Link
           href={href}
-          whileHover={hoverMotion}
-          transition={hoverTransition}
           className={cardClassName}
         >
           {cardBody}
-        </MotionLink>
+        </Link>
       )}
     </>
   );

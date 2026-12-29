@@ -1,8 +1,5 @@
-"use client";
-
 import { FaGithub, FaLinkedin, FaFileAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
-import { motion } from "framer-motion";
 
 const socialLinks = [
   {
@@ -35,11 +32,7 @@ export default function Footer() {
         <div className="absolute left-1/2 top-0 h-[250px] w-[250px] -translate-x-1/2 rounded-full bg-white/[0.02] blur-3xl" />
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+      <div
         className="relative mx-auto max-w-4xl px-6 py-16"
       >
         {/* Heading */}
@@ -89,7 +82,7 @@ export default function Footer() {
             © 2026 Sunil Jain. All rights reserved.
           </p>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 }
