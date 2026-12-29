@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import About from "./About";
+import Experience from "./Experience";
 import TechStack from "./TechStack";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
@@ -13,7 +14,7 @@ import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const heroPhrases = [
   "Full Stack Developer",
-  "Code. Create. Innovate.",
+  "React Native Developer",
   "Problem Solver",
 ];
 
@@ -131,6 +132,8 @@ export default function Hero() {
                 <div className="pt-4 border-t border-zinc-200 dark:border-white/5">
                   <About className="pt-4" />
                 </div>
+
+                <Experience />
 
                 <div className="pt-14">
                   <TechStack />

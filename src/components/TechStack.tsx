@@ -17,6 +17,7 @@ import {
   SiMysql,
   SiGit,
   SiGithub,
+  SiGitlab,
   SiVercel,
 } from "react-icons/si";
 import { DiVisualstudio } from "react-icons/di";
@@ -38,6 +39,7 @@ const tech = [
   { name: "MySQL", icon: <SiMysql /> },
   { name: "Git", icon: <SiGit /> },
   { name: "GitHub", icon: <SiGithub /> },
+  { name: "GitLab", icon: <SiGitlab /> },
   { name: "Vercel", icon: <SiVercel /> },
 ];
 
