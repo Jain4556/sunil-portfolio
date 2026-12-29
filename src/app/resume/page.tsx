@@ -1,35 +1,46 @@
 import Image from "next/image";
+import { ArrowUpRight, Download } from "lucide-react";
+import { profile } from "@/data/profile";
+
+export const metadata = {
+  title: "Resume",
+  description:
+    "View or download Sunil Jain’s résumé, including his React Native internship, projects, education and technical skills.",
+};
 
 export default function Resume() {
   return (
-    <div className="mx-auto max-w-7xl px-4">
-      <div className="text-center">
-        <h1 className="text-3xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
-          Sunil&apos;s Resume
+    <section className="page-section mx-auto max-w-[940px]">
+      <div className="flex flex-wrap items-center justify-between gap-5">
+        <h1 className="page-title">
+          Resume<span className="accent">.</span>
         </h1>
-
-        <a
-          href="/suniljain.pdf"
-          download
-          className="mt-5 inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-        >
-          Download PDF
-        </a>
+        <div className="actions">
+          <a href={profile.resume} target="_blank" rel="noreferrer" className="btn">
+            Open PDF <ArrowUpRight />
+          </a>
+          <a href={profile.resume} download="Sunil-Jain-Resume.pdf" className="btn primary">
+            Download PDF <Download />
+          </a>
+        </div>
       </div>
-
-      <div className="mt-8 mx-auto max-w-[934px]">
-        <a href="/suniljain.pdf" aria-label="Open full-size résumé PDF" className="block rounded-2xl border border-zinc-200 bg-white/5 p-1 sm:p-4 dark:border-white/10 backdrop-blur-md shadow-xl">
-          <Image
-            src="/suniljain.svg"
-            alt="Sunil Jain’s résumé"
-            width={612}
-            height={792}
-            unoptimized
-            priority
-            className="block h-auto w-full rounded-lg bg-white"
-          />
-        </a>
-      </div>
-    </div>
+      <a
+        href={profile.resume}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Open full-size résumé PDF in a new tab"
+        className="mt-8 block rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-1 sm:p-4"
+      >
+        <Image
+          src="/suniljain.svg"
+          alt="Sunil Jain’s résumé"
+          width={612}
+          height={792}
+          unoptimized
+          preload
+          className="block h-auto w-full rounded-lg bg-white"
+        />
+      </a>
+    </section>
   );
 }

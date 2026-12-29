@@ -1,76 +1,82 @@
+import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
 import {
-  SiHtml5,
-  SiCss,
-  SiPython,
-  SiLinux,
-  SiTypescript,
-  SiJavascript,
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiNodedotjs,
+  SiC,
+  SiCplusplus,
+  SiDocker,
   SiExpress,
-  SiMongodb,
-  SiMysql,
   SiGit,
   SiGithub,
   SiGitlab,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenapiinitiative,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiSocketdotio,
+  SiTailwindcss,
+  SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import { DiVisualstudio } from "react-icons/di";
 
-const tech = [
-  { name: "HTML", icon: <SiHtml5 /> },
-  { name: "CSS", icon: <SiCss /> },
-  { name: "Python", icon: <SiPython /> },
-  { name: "Linux", icon: <SiLinux /> },
-  { name: "VS Code", icon: <DiVisualstudio /> },
-  { name: "React", icon: <SiReact /> },
-  { name: "Next.js", icon: <SiNextdotjs /> },
-  { name: "TypeScript", icon: <SiTypescript /> },
-  { name: "JavaScript", icon: <SiJavascript /> },
-  { name: "Tailwind", icon: <SiTailwindcss /> },
-  { name: "Node.js", icon: <SiNodedotjs /> },
-  { name: "Express", icon: <SiExpress /> },
-  { name: "MongoDB", icon: <SiMongodb /> },
-  { name: "MySQL", icon: <SiMysql /> },
-  { name: "Git", icon: <SiGit /> },
-  { name: "GitHub", icon: <SiGithub /> },
-  { name: "GitLab", icon: <SiGitlab /> },
-  { name: "Vercel", icon: <SiVercel /> },
-];
+type Skill = [name: string, icon: IconType, brand?: string];
+
+const categories: Record<string, Skill[]> = {
+  Languages: [
+    ["JavaScript", SiJavascript, "#f7df1e"],
+    ["TypeScript", SiTypescript, "#3178c6"],
+    ["Python", SiPython, "#3776ab"],
+    ["C", SiC, "#659ad2"],
+    ["C++", SiCplusplus, "#659ad2"],
+  ],
+  Frontend: [
+    ["React", SiReact, "#61dafb"],
+    ["Next.js", SiNextdotjs],
+    ["Tailwind CSS", SiTailwindcss, "#06b6d4"],
+  ],
+  Mobile: [["React Native", SiReact, "#61dafb"]],
+  Backend: [
+    ["Node.js", SiNodedotjs, "#65b74b"],
+    ["Express", SiExpress],
+    ["Socket.IO", SiSocketdotio],
+    ["REST APIs", SiOpenapiinitiative, "#89bf04"],
+  ],
+  Databases: [
+    ["MongoDB", SiMongodb, "#47a248"],
+    ["MySQL", SiMysql, "#00758f"],
+  ],
+  Tools: [
+    ["Git", SiGit, "#f05032"],
+    ["GitHub", SiGithub],
+    ["GitLab", SiGitlab, "#fc6d26"],
+    ["Docker", SiDocker, "#2496ed"],
+    ["Postman", SiPostman, "#ff6c37"],
+    ["Vercel", SiVercel],
+  ],
+};
 
 export default function TechStack() {
   return (
-    <section className="w-full text-center">
-
-      {/* Title */}
-      <h2
-        className="text-2xl font-bold text-zinc-900 dark:text-white sm:text-3xl"
-      >
-        Tech Stack
-      </h2>
-
-      <div className="mt-8 grid grid-cols-3 gap-y-7 sm:grid-cols-6 lg:grid-cols-9">
-
-        {tech.map((item, i) => (
-          <div
-            key={i}
-            className="group flex flex-col items-center motion-safe:transition-transform motion-safe:hover:-translate-y-1"
-          >
-            {/* ICON */}
-            <div className="text-3xl text-zinc-700 transition duration-300 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-white sm:text-4xl">
-              {item.icon}
-            </div>
-
-            {/* LABEL */}
-            <span className="mt-2 text-xs leading-none text-zinc-700 dark:text-zinc-400">
-              {item.name}
-            </span>
+    <section className="section">
+      <h2 className="section-title">Tech stack</h2>
+      <dl className="skills mt-6">
+        {Object.entries(categories).map(([category, skills]) => (
+          <div key={category}>
+            <dt>{category}</dt>
+            <dd>
+              {skills.map(([name, Icon, brand]) => (
+                <span key={name} style={{ "--brand": brand } as CSSProperties}>
+                  <Icon aria-hidden size={18} /> {name}
+                </span>
+              ))}
+            </dd>
           </div>
         ))}
-
-      </div>
+      </dl>
     </section>
   );
 }

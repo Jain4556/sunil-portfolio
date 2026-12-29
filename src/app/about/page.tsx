@@ -1,9 +1,15 @@
 import About from "@/components/About";
+import Education from "@/components/Education";
+import TechStack from "@/components/TechStack";
+
+export const metadata = { title: "About" };
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <>
       <About standalone />
-    </div>
+      <TechStack />
+      <Education />
+    </>
   );
 }
