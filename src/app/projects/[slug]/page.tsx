@@ -16,15 +16,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <div className="container py-20">
-      <Link href="/projects" className="text-sm text-gray-400 transition text-zinc-900 dark:text-white">
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Link href="/projects" className="text-sm text-zinc-700 hover:underline dark:text-zinc-300">
         Back to projects
       </Link>
 
-      <div className="mt-6 rounded-3xl border border-gray-800 bg-black/20 p-8 md:p-10">
-        <p className="text-sm uppercase tracking-[0.3em] text-gray-500">Projects</p>
-        <h1 className="mt-3 text-4xl font-bold md:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-3xl text-gray-300">{project.description}</p>
+      <div className="mt-6 rounded-3xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 sm:p-8 md:p-10">
+        <p className="text-sm uppercase tracking-[0.3em] text-zinc-600 dark:text-zinc-400">Projects</p>
+        <h1 className="mt-3 break-words text-2xl font-bold sm:text-4xl md:text-5xl">{project.title}</h1>
+        <p className="mt-4 max-w-3xl text-zinc-700 dark:text-zinc-300">{project.description}</p>
 
         <div className="mt-8">
           <ProjectThumbnail project={project} />
@@ -32,16 +32,15 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {project.tech.map((tech: string) => (
-            <span key={tech} className="rounded-md border border-gray-700 px-3 py-1 text-sm text-gray-300">
+            <span key={tech} className="rounded-md border border-zinc-300 dark:border-zinc-700 px-3 py-1 text-sm text-zinc-700 dark:text-zinc-300">
               {tech}
             </span>
           ))}
         </div>
 
-        <p className="mt-8 max-w-3xl text-gray-400">
-          This is the detail view you can extend with screenshots, metrics, links, and a live demo button for each
-          project.
-        </p>
+        <a href={project.link} className="mt-8 inline-block font-medium underline underline-offset-4">
+          {project.link.includes("github.com") ? "View on GitHub" : "Visit project"}
+        </a>
       </div>
     </div>
   );

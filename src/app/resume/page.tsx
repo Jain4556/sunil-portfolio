@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export default function Resume() {
   return (
-    <main className="mx-auto max-w-7xl px-4 pt-10 pb-20">
+    <div className="mx-auto max-w-7xl px-4">
       <div className="text-center">
-        <h1 className="text-5xl font-bold text-zinc-900 dark:text-white">
-          Sunil's Resume
+        <h1 className="text-3xl sm:text-5xl font-bold text-zinc-900 dark:text-white">
+          Sunil&apos;s Resume
         </h1>
 
         <a
@@ -17,18 +17,18 @@ export default function Resume() {
         </a>
       </div>
 
-      <div className="mt-12 flex justify-center">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md shadow-[0_20px_80px_rgba(0,0,0,0.4)]">
+      <div className="mt-8 flex justify-center">
+        <div className="rounded-2xl border border-zinc-200 bg-white/5 p-1 sm:p-4 dark:border-white/10 backdrop-blur-md shadow-[0_20px_80px_rgba(0,0,0,0.4)]">
           <Image
             src="/suniljain.png"
-            alt="Resume"
+            alt="Sunil Jain’s résumé"
             width={900}
-            height={1273}
+            height={1165}
             priority
-            className="rounded-lg bg-white shadow-2xl"
+            className="h-auto w-full max-w-[900px] rounded-lg bg-white"
           />
         </div>
       </div>    
-    </main>
+    </div>
   );
-} 
+}

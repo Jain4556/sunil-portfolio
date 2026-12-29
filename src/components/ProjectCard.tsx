@@ -1,17 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import type { projects } from "@/data/projects";
+
 import { motion } from "framer-motion";
 import { FiArrowUpRight } from "react-icons/fi";
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
-function getProjectHref(project: any) {
+function getProjectHref(project: (typeof projects)[number]) {
   return project.link || `/projects/${project.slug}`;
 }
 
 type ProjectCardProps = {
-  project: any;
+  project: (typeof projects)[number];
   compact?: boolean;
 };
 
@@ -43,13 +45,12 @@ export default function ProjectCard({
     "rounded-2xl",
     "border border-zinc-200",
     "bg-white",
-    "p-6",
+    compact ? "p-4 sm:p-6" : "p-6",
     "shadow-[0_20px_50px_rgba(0,0,0,0.12)]",
-    "transition-all duration-300",
-    "hover:-translate-y-1",
+    "transition-colors duration-300",
     "hover:border-zinc-300",
     "hover:bg-zinc-50",
-    "focus-visible:outline-none",
+    "focus-visible:outline-2 focus-visible:outline-offset-4",
     "dark:border-white/10",
     "dark:bg-zinc-900",
     "dark:shadow-[0_20px_50px_rgba(0,0,0,0.35)]",
@@ -60,7 +61,7 @@ export default function ProjectCard({
   const cardBody = (
     <div className="flex h-full flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {/* Project Initials */}
           <div
             className="
@@ -84,7 +85,7 @@ export default function ProjectCard({
 
           <div className="min-w-0">
             {/* Project Title */}
-            <h2 className="truncate text-sm font-bold leading-tight text-zinc-900 dark:text-white sm:text-base">
+            <h2 className="break-words text-sm font-bold leading-tight text-zinc-900 dark:text-white sm:text-base">
               {project.title}
             </h2>
 
@@ -116,12 +117,12 @@ export default function ProjectCard({
       </div>
 
       {/* Description */}
-      <p className="line-clamp-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
+      <p className="text-sm leading-7 text-zinc-700 dark:text-zinc-300">
         {project.description}
       </p>
 
       {/* Tech Stack */}
-      <div className="flex flex-wrap gap-2 pt-1">
+      <div className="mt-auto flex flex-wrap gap-2 pt-1">
         {project.tech.map((tech: string, i: number) => (
           <span
             key={i}
@@ -130,7 +131,7 @@ export default function ProjectCard({
               border border-zinc-300
               bg-zinc-100
               px-2.5 py-1
-              text-[10px]
+              text-xs
               font-medium
               text-zinc-800
               dark:border-white/10

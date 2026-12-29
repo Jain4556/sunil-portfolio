@@ -43,7 +43,7 @@ const tech = [
 
 export default function TechStack() {
   return (
-    <section className="container px-4 py-16 text-center sm:py-20">
+    <section className="w-full text-center">
 
       {/* Title */}
       <motion.h2
@@ -72,7 +72,7 @@ export default function TechStack() {
             </div>
 
             {/* LABEL */}
-        <span className="mt-2 text-[10px] leading-none text-zinc-700 dark:text-zinc-500 sm:text-xs">
+        <span className="mt-2 text-xs leading-none text-zinc-700 dark:text-zinc-400">
               {item.name}
             </span>
           </motion.div>

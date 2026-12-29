@@ -23,7 +23,7 @@ const socialLinks = [
   {
     name: "Resume",
     icon: FaFileAlt,
-    href: "/suniljain.png",
+    href: "/resume",
   },
 ];
 
@@ -45,17 +45,17 @@ export default function Footer() {
         {/* Heading */}
         <div className="text-center">
          <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white md:text-3xl">
-            Let's Build Something Great Together
+            Let&apos;s Build Something Great Together
           </h2>
 
-        <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-500 md:text-base">
-            I'm open to internships, collaborations, and opportunities
+        <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 md:text-base">
+            I&apos;m open to internships, collaborations, and opportunities
             to build impactful products.
           </p>
         </div>
 
         {/* Social Icons */}
-        <div className="mt-10 flex items-center justify-center gap-6">
+        <div className="mt-10 flex items-center justify-center gap-2">
           {socialLinks.map((link) => {
             const Icon = link.icon;
 
@@ -67,10 +67,10 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label={link.name}
                className="
-  text-zinc-600
+  p-3 text-zinc-600
   transition-colors
   duration-200
-  dark:text-zinc-500
+  dark:text-zinc-400
   hover:text-zinc-900 dark:hover:text-white
 "
               >
@@ -85,7 +85,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="mt-6 text-center">
-          <p className="text-xs tracking-wide text-zinc-600 dark:text-zinc-500">
+          <p className="text-xs tracking-wide text-zinc-600 dark:text-zinc-400">
             © 2026 Sunil Jain. All rights reserved.
           </p>
         </div>

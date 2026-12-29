@@ -8,8 +8,8 @@ import About from "./About";
 import TechStack from "./TechStack";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
-import { FaLinkedin, FaGithub, FaDiscord } from "react-icons/fa";
-import { SiDiscord } from "react-icons/si";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
+
 
 const heroPhrases = [
   "Full Stack Developer",
@@ -35,7 +35,7 @@ function Typewriter({
 
   useEffect(() => {
     const current = phrases[index];
-    let timeout = null as unknown as number;
+    let timeout: number;
 
     // Type forward until we reach the full length
     if (!isDeleting && subIndex < current.length) {
@@ -54,8 +54,10 @@ function Typewriter({
 
     // When finished deleting, move to the next phrase
     if (isDeleting && subIndex === 0) {
-      setIsDeleting(false);
-      setIndex((i) => (i + 1) % phrases.length);
+      timeout = window.setTimeout(() => {
+        setIsDeleting(false);
+        setIndex((i) => (i + 1) % phrases.length);
+      }, typingSpeed);
     }
 
     return () => window.clearTimeout(timeout);
@@ -80,15 +82,15 @@ function Typewriter({
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
+    <section className="relative">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="w-full">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, x: 0 }} className="w-full">
-            <div className="flex items-start gap-6">
-              <div className="group relative h-40 w-40 sm:h-48 sm:w-48 lg:h-60 lg:w-60 shrink-0">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full">
+            <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:gap-8 sm:text-left">
+              <div className="group relative size-32 sm:size-44 lg:size-52 shrink-0">
                 <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_180deg,rgba(255,255,255,0.35),rgba(59,130,246,0.95),rgba(255,255,255,0.35),rgba(16,185,129,0.95),rgba(255,255,255,0.35))] opacity-0 blur-[2px] transition-opacity duration-300 group-hover:opacity-100 group-hover:animate-[spin_6s_linear_infinite] dark:bg-[conic-gradient(from_180deg,rgba(255,255,255,0.18),rgba(96,165,250,0.95),rgba(255,255,255,0.18),rgba(45,212,191,0.95),rgba(255,255,255,0.18))]" />
                 <div className="absolute inset-1 overflow-hidden rounded-full border-4 border-white/80 bg-zinc-200 shadow-[0_18px_45px_-30px_rgba(0,0,0,0.55)] ring-1 ring-black/5 dark:border-white/10 dark:bg-zinc-800">
-                  <Image src="/profile.png" alt="Sunil Jain" fill className="object-cover" priority />
+                  <Image src="/profile.png" alt="Sunil Jain" fill sizes="(min-width: 1024px) 208px, (min-width: 640px) 176px, 128px" className="object-cover" priority />
                 </div>
               </div>
 
@@ -97,34 +99,31 @@ export default function Hero() {
                   Hi, I&apos;m <span className="bg-linear-to-r from-zinc-800 via-zinc-950 to-zinc-800 bg-clip-text text-transparent dark:from-zinc-200 dark:via-white dark:to-zinc-300">Sunil Jain</span>
                 </motion.h1>
 
-                <div className="mt-1.5 flex h-7 items-center justify-start overflow-hidden sm:h-8">
+                <div className="mt-1.5 flex h-7 items-center justify-center sm:justify-start sm:h-8">
                   <span className="bg-linear-to-r from-zinc-700 via-zinc-900 to-zinc-700 bg-clip-text text-transparent dark:from-zinc-200 dark:via-white dark:to-zinc-300">
                     <Typewriter phrases={heroPhrases} typingSpeed={75} deletingSpeed={45} pause={1400} />
                   </span>
                 </div>
 
                 <div className="mt-4">
-                  <span className="inline-flex items-center rounded-full bg-amber-500/10 px-3 py-1 text-sm font-semibold text-amber-600">
+                  <span className="inline-flex items-center rounded-full bg-amber-500/10 px-3 py-1 text-sm font-semibold text-amber-800 dark:text-amber-400">
                     Open to Work
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-10">
+            <div className="mt-6">
               <div className="w-full">
-                <div className="mb-4">
+                <div className="mb-4 text-center sm:text-left">
                   <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-400">Find me on</p>
-                  <div className="mt-2 flex gap-3">
-                    <a href="https://www.linkedin.com/in/sunil-jain-1308a12a9/" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:bg-zinc-100  dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 hover:text-[#0A66C2]">
+                  <div className="mt-2 flex justify-center gap-3 sm:justify-start">
+                    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/sunil-jain-1308a12a9/" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:bg-zinc-100  dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 hover:text-[#0A66C2]">
                       <FaLinkedin size={16} />
                     </a>
-                    <a href="https://github.com/Jain4556" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:bg-zinc-100  dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white
+                    <a aria-label="GitHub" href="https://github.com/Jain4556" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:bg-zinc-100  dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 hover:text-black dark:hover:text-white
 ">
                       <FaGithub size={16} />
-                    </a>
-                    <a href="https://discord.com/users/your-id" target="_blank" rel="noreferrer" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition-all duration-200 hover:scale-105 hover:bg-zinc-100 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:hover:bg-zinc-800 hover:text-[#5865F2]">
-                    <FaDiscord size={16} />
                     </a>
                   </div>
                 </div>
@@ -140,7 +139,7 @@ export default function Hero() {
                 <motion.section
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.5, ease: "easeOut" }}
                   className="mt-10 border-t border-zinc-200 dark:border-white/5 pt-14"
                 >
@@ -166,7 +165,7 @@ export default function Hero() {
                         key={project.slug}
                         initial={{ opacity: 0, y: 18 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.05 }}
                         transition={{ delay: index * 0.08, duration: 0.4 }}
                       >
                         <ProjectCard project={project} compact />

@@ -1,5 +1,7 @@
 "use client";
 
+import type { projects } from "@/data/projects";
+
 const themeBySlug: Record<string, string> = {
   "jewellery-website": "from-amber-500/90 via-orange-500/70 to-rose-500/80",
   "portfolio-website": "from-cyan-500/90 via-sky-500/70 to-blue-500/80",
@@ -9,7 +11,7 @@ const themeBySlug: Record<string, string> = {
 };
 
 type ProjectThumbnailProps = {
-  project: any;
+  project: (typeof projects)[number];
   compact?: boolean;
 };
 
@@ -18,7 +20,7 @@ export default function ProjectThumbnail({ project, compact = false }: ProjectTh
 
   return (
     <div
-      style={{ aspectRatio: compact ? "16 / 11" : "16 / 9" }}
+      aria-hidden="true"
       className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-950"
     >
       <div className={`absolute inset-0 bg-linear-to-br ${theme} opacity-25`} />
@@ -32,14 +34,14 @@ export default function ProjectThumbnail({ project, compact = false }: ProjectTh
           <div className="ml-3 h-2 w-24 rounded-full bg-white/10" />
         </div>
 
-        <div className="grid h-full gap-3 sm:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid gap-3 sm:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-black/20 p-4 backdrop-blur-sm">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.32em] text-white/55">Homepage preview</p>
+              <p className="text-[10px] uppercase tracking-[0.32em] text-white/80">Homepage preview</p>
               <h3 className={`mt-2 font-semibold text-white ${compact ? "text-base sm:text-lg" : "text-lg sm:text-2xl"}`}>
                 {project.title}
               </h3>
-              <p className="mt-2 max-h-14 overflow-hidden text-xs leading-5 text-white/70 sm:text-sm">
+              <p className="mt-2 line-clamp-3 text-xs leading-5 text-white/70 sm:text-sm">
                 {project.description}
               </p>
             </div>
@@ -56,7 +58,7 @@ export default function ProjectThumbnail({ project, compact = false }: ProjectTh
             </div>
           </div>
 
-          <div className="grid gap-3">
+          <div className="hidden gap-3 sm:grid">
             <div className="rounded-2xl border border-white/10 bg-white/10 p-4 shadow-2xl shadow-black/20">
               <div className={`h-24 rounded-xl bg-linear-to-br ${theme} opacity-90`} />
             </div>

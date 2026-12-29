@@ -33,14 +33,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-   <body className="min-h-full bg-white transition-colors duration-300 dark:bg-black text-zinc-900 dark:text-white">
+      <body className="isolate flex min-h-dvh flex-col bg-white dark:bg-black text-zinc-900 dark:text-white">
         <ThemeProvider>
-            <BackgroundGrid/>
+          <BackgroundGrid />
           <Navbar />
-          <div className="pt-32">
-            
-            {children}</div>
-        <Footer/>
+          <main className="relative flex-1 pt-28 pb-16 sm:pt-36 sm:pb-24">
+            {children}
+          </main>
+          <Footer />
         </ThemeProvider>
         <Analytics />
       </body>
